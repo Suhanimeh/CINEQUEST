@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= movie.title %> | CineQuest</title>
+    <link rel="stylesheet" href="/css/movie-details.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="/movies" class="back-link">← Back to Movie Library</a>
+        <a href="/" class="brand">CINEQUEST</a>
+        <a href="/manage-movies" class="manage-link">Manage Movies</a>
+    </header>
+
+    <main class="details-container">
+
+        <section class="movie-hero">
+
+            <div class="poster-container">
+                <% if (movie.imageUrl) { %>
+                    <img src="<%= movie.imageUrl %>" alt="<%= movie.title %> poster">
+                <% } else { %>
+                    <div class="poster-placeholder">No Poster Available</div>
+                <% } %>
+            </div>
+
+            <div class="movie-information">
+                <p class="eyebrow">CINEQUEST FILM PROFILE</p>
+
+                <h1><%= movie.title %></h1>
+
+                <div class="movie-meta">
+                    <% if (movie.year) { %>
+                        <span><%= movie.year %></span>
+                    <% } %>
+
+                    <% if (movie.genre) { %>
+                        <span><%= movie.genre %></span>
+                    <% } %>
+
+                    <% if (movie.rating !== undefined && movie.rating !== null) { %>
+                        <span class="rating">★ <%= movie.rating %>/10</span>
+                    <% } %>
+                </div>
+
+                <div class="information-divider"></div>
+
+                <div class="detail-item">
+                    <span class="detail-label">DIRECTOR</span>
+                    <p><%= movie.director || "Not available" %></p>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">GENRES</span>
+                    <p>
+                        <%= movie.genres && movie.genres.length
+                            ? movie.genres.join(", ")
+                            : (movie.genre || "Not available") %>
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">RECORD ID</span>
+                    <p><%= movie.id %></p>
+                </div>
+
+                <a href="/manage-movies" class="edit-button">
+                    Manage Movie Records
+                </a>
+            </div>
+
+        </section>
+
+        <section class="research-section">
+            <p class="eyebrow">BEYOND THE SCREEN</p>
+            <h2>Explore the Film</h2>
+            <p>
+                This is your starting point for researching the film,
+                exploring its themes, and recording observations.
+                CineQuest brings movie discovery and film research together.
+            </p>
+
+            <a href="/research-dossiers" class="research-link">
+                Explore Research Dossiers →
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 CineQuest — Film Research and Discovery Lab</p>
+    </footer>
+
+</body>
+</html>

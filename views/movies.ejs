@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineQuest | Movie Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <h1>CineQuest</h1>
+            <p>Film Research and Discovery Lab</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome-section">
+            <h2>Movie Management</h2>
+            <p>Explore, organize and manage your movie collection.</p>
+        </section>
+
+        <section class="form-section">
+            <h2 id="formTitle">Add a New Movie</h2>
+
+            <form id="movieForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="movieId">Movie ID *</label>
+                        <input type="number" id="movieId" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Movie Title *</label>
+                        <input type="text" id="title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genre">Genre</label>
+                        <input type="text" id="genre">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Release Year</label>
+                        <input type="number" id="year">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rating">Rating</label>
+                        <input type="number" id="rating" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="director">Director</label>
+                        <input type="text" id="director">
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitButton">
+                        Add Movie
+                    </button>
+
+                    <button type="button" id="cancelButton" class="secondary-button" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+
+            <p id="formMessage" class="message"></p>
+        </section>
+
+        <section class="movies-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Movie Collection</h2>
+                    <p>Browse and manage your saved movies.</p>
+                </div>
+                <span id="movieCount">Loading...</span>
+            </div>
+
+            <div class="filter-section">
+
+                <div class="form-group">
+                    <label for="genreFilter">Filter by Genre</label>
+                    <input type="text" id="genreFilter" placeholder="e.g. Drama">
+                </div>
+
+                <div class="form-group">
+                    <label for="yearFilter">Filter by Year</label>
+                    <input type="number" id="yearFilter" placeholder="e.g. 2020">
+                </div>
+
+                <div class="form-group">
+                    <label for="sortBy">Sort By</label>
+                    <select id="sortBy">
+                        <option value="title">Title</option>
+                        <option value="year">Year</option>
+                        <option value="rating">Rating</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sortOrder">Order</label>
+                    <select id="sortOrder">
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </select>
+                </div>
+
+                <button type="button" id="filterButton">Apply Filters</button>
+                <button type="button" id="resetButton" class="secondary-button">Reset</button>
+
+            </div>
+
+            <div id="loadingMessage">Loading movies...</div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Genre</th>
+                            <th>Year</th>
+                            <th>Rating</th>
+                            <th>Director</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movieTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" hidden>No movies found.</p>
+
+            <div class="pagination">
+                <button type="button" id="previousButton">Previous</button>
+                <span id="pageInfo">Page 1</span>
+                <button type="button" id="nextButton">Next</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CineQuest – Film Research and Discovery Lab</p>
+    </footer>
+
+    <script src="/js/movies.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Dossiers | CineQuest</title>
+    <link rel="stylesheet" href="/css/dossiers.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="/" class="brand">CINEQUEST</a>
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/movies">Movie Library</a>
+            <a href="/manage-movies">Manage Movies</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <p class="eyebrow">FILM RESEARCH WORKSPACE</p>
+            <h1>Research Dossiers</h1>
+            <p>
+                Build structured research files, record observations,
+                and explore the ideas behind every film.
+            </p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="form-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">YOUR RESEARCH</p>
+                    <h2 id="formHeading">Create a New Dossier</h2>
+                </div>
+
+                <form id="dossierForm">
+
+                    <input type="hidden" id="dossierId">
+
+                    <label for="title">Dossier Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Exploring the themes of Inception"
+                        required
+                    >
+
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Describe the purpose of your research..."
+                    ></textarea>
+
+                    <label for="movie">Related Movie</label>
+                    <select id="movie">
+                        <option value="">Select a movie</option>
+                    </select>
+
+                    <label for="researchQuestions">Research Questions</label>
+                    <textarea
+                        id="researchQuestions"
+                        rows="4"
+                        placeholder="Enter one research question per line..."
+                    ></textarea>
+
+                    <label for="observations">Observations and Findings</label>
+                    <textarea
+                        id="observations"
+                        rows="4"
+                        placeholder="Enter one observation per line..."
+                    ></textarea>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="submitButton">
+                            Create Dossier
+                        </button>
+
+                        <button type="button" id="cancelButton" hidden>
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <p id="formMessage"></p>
+
+                </form>
+            </div>
+
+            <div class="dossier-panel">
+                <div class="section-heading">
+                    <p class="eyebrow">RESEARCH COLLECTION</p>
+                    <h2>Your Dossiers</h2>
+                </div>
+
+                <p id="loadingMessage">Loading research dossiers...</p>
+                <p id="emptyMessage" hidden>
+                    No research dossiers yet. Create your first dossier.
+                </p>
+                <p id="errorMessage" hidden></p>
+
+                <div id="dossierList" class="dossier-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 CineQuest — Film Research and Discovery Lab
+    </footer>
+
+    <script src="/js/dossiers.js"></script>
+
+</body>
+</html>

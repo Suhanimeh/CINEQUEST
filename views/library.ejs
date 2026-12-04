@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineQuest | Movie Library</title>
+    <link rel="stylesheet" href="/css/library.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <a href="/" class="brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <h1>CineQuest</h1>
+                    <span>FILM RESEARCH LAB</span>
+                </div>
+            </a>
+
+            <nav class="navigation">
+                <p class="nav-label">WORKSPACE</p>
+                <a href="/" class="nav-link"><span>⌂</span> Dashboard</a>
+                <a href="/movies" class="nav-link active"><span>▣</span> Movie Library</a>
+                <a href="/research-dossiers" class="nav-link"><span>▤</span> Research Dossiers</a>
+
+                <p class="nav-label">DISCOVER</p>
+                <a href="/movies" class="nav-link"><span>⌕</span> Explore Films</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>FILM. EXPLORE. DISCOVER.</p>
+                <span>CineQuest Project</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">WORKSPACE / MOVIE LIBRARY</p>
+                    <h2>Movie Library</h2>
+                </div>
+
+                <a href="/manage-movies" class="topbar-button">Manage Movies</a>
+            </header>
+
+            <section class="library-intro">
+                <span class="eyebrow">THE COLLECTION</span>
+                <h1>Discover the world of <span>cinema.</span></h1>
+                <p>
+                    Browse films, explore genres and discover the stories
+                    behind your movie collection.
+                </p>
+            </section>
+
+            <section class="library-tools">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search movies by title or director..."
+                    >
+                </div>
+
+                <div class="filter-row">
+                    <input
+                        type="text"
+                        id="genreFilter"
+                        placeholder="Filter by genre"
+                    >
+
+                    <input
+                        type="number"
+                        id="yearFilter"
+                        placeholder="Release year"
+                    >
+
+                    <select id="sortBy">
+                        <option value="title">Sort by title</option>
+                        <option value="year">Sort by year</option>
+                        <option value="rating">Sort by rating</option>
+                    </select>
+
+                    <select id="sortOrder">
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </select>
+
+                    <button id="filterButton">Apply Filters</button>
+                    <button id="resetButton" class="reset-button">Reset</button>
+                </div>
+
+            </section>
+
+            <section class="collection-section">
+
+                <div class="collection-heading">
+                    <div>
+                        <span class="eyebrow">YOUR COLLECTION</span>
+                        <h2>Explore Films</h2>
+                    </div>
+
+                    <p id="movieCount">Loading collection...</p>
+                </div>
+
+                <p id="loadingMessage">Loading movies...</p>
+                <p id="emptyMessage" hidden>No movies found. Try changing your search or filters.</p>
+                <p id="errorMessage" hidden></p>
+
+                <div id="movieGrid" class="movie-grid"></div>
+
+                <div class="pagination">
+                    <button id="previousButton" disabled>← Previous</button>
+                    <span id="pageInfo">Page 1</span>
+                    <button id="nextButton" disabled>Next →</button>
+                </div>
+
+            </section>
+
+            <footer>
+                <span>CineQuest — Film Research and Discovery Lab</span>
+                <span>Explore beyond the screen.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="/js/library.js"></script>
+
+</body>
+</html>
