@@ -2,6 +2,7 @@
 const express = require("express");
 const router = express.Router();
 const Movie = require("../models/Movie");
+const protect = require("../middleware/auth");
 
 // GET all movies with pagination, filtering and sorting
 router.get("/", async (req, res) => {
@@ -97,8 +98,8 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-// POST a new movie
-router.post("/", async (req, res) => {
+// POST a new movie - authentication required
+router.post("/", protect, async (req, res) => {
     try {
         const { id, title, year, rating } = req.body;
 
@@ -109,9 +110,11 @@ router.post("/", async (req, res) => {
             });
         }
 
-        if (!Number.isInteger(id) ||
+        if (
+            !Number.isInteger(id) ||
             typeof title !== "string" ||
-            !title.trim()) {
+            !title.trim()
+        ) {
             return res.status(400).json({
                 success: false,
                 message: "Movie ID must be a number and title must be non-empty"
@@ -132,7 +135,20 @@ router.post("/", async (req, res) => {
             });
         }
 
-        const newMovie = await Movie.create(req.body);
+        const newMovie = await Movie.create({
+            id,
+            title: title.trim(),
+            year,
+            rating,
+            genre: req.body.genre,
+            genres: req.body.genres,
+            director: req.body.director,
+            metadata: req.body.metadata,
+            imageUrl: req.body.imageUrl,
+            imageAlt: req.body.imageAlt,
+            imageSource: req.body.imageSource,
+            imageCreditUrl: req.body.imageCreditUrl
+        });
 
         res.status(201).json({
             success: true,
@@ -155,8 +171,8 @@ router.post("/", async (req, res) => {
     }
 });
 
-// PUT - Update movie
-router.put("/:id", async (req, res) => {
+// PUT - Update movie - authentication required
+router.put("/:id", protect, async (req, res) => {
     try {
         const movieId = Number(req.params.id);
 
@@ -167,9 +183,38 @@ router.put("/:id", async (req, res) => {
             });
         }
 
+        const allowedFields = [
+            "title",
+            "genre",
+            "genres",
+            "year",
+            "rating",
+            "director",
+            "metadata",
+            "imageUrl",
+            "imageAlt",
+            "imageSource",
+            "imageCreditUrl"
+        ];
+
+        const updates = {};
+
+        for (const field of allowedFields) {
+            if (Object.prototype.hasOwnProperty.call(req.body, field)) {
+                updates[field] = req.body[field];
+            }
+        }
+
+        if (Object.keys(updates).length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "No valid fields provided"
+            });
+        }
+
         const updatedMovie = await Movie.findOneAndUpdate(
             { id: movieId },
-            req.body,
+            { $set: updates },
             { new: true, runValidators: true }
         );
 
@@ -193,8 +238,8 @@ router.put("/:id", async (req, res) => {
     }
 });
 
-// DELETE - Delete movie
-router.delete("/:id", async (req, res) => {
+// DELETE - Delete movie - authentication required
+router.delete("/:id", protect, async (req, res) => {
     try {
         const movieId = Number(req.params.id);
 
