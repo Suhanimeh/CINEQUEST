@@ -1,7 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-   CINEQUEST — CINEMA EXPLORER
+/* CINEQUEST — CINEMA EXPLORER
    Forest Green Editorial Theme
 ========================================== */
 
@@ -36,7 +36,7 @@ body {
     line-height: 1.6;
 }
 
-   NAVIGATION
+/* NAVIGATION
 ========================================== */
 
 .topbar {
@@ -82,7 +82,7 @@ body {
     color: var(--accent-light);
 }
 
-   MAIN CONTENT
+/* MAIN CONTENT
 ========================================== */
 
 .explorer-container {
@@ -91,7 +91,7 @@ body {
     padding: 45px 0 70px;
 }
 
-   HERO
+/* HERO
 ========================================== */
 
 .hero {
@@ -159,7 +159,7 @@ body {
     background: var(--accent);
 }
 
-   INTRODUCTION
+/* INTRODUCTION
 ========================================== */
 
 .explorer-intro {
@@ -179,7 +179,7 @@ body {
     line-height: 1.8;
 }
 
-   SEARCH PANEL
+/* SEARCH PANEL
 ========================================== */
 
 .search-panel {
@@ -300,7 +300,7 @@ body {
     border-color: var(--accent);
 }
 
-   MAP SECTION
+/* MAP SECTION
 ========================================== */
 
 .map-section {
@@ -378,7 +378,7 @@ body {
     color: var(--accent-light) !important;
 }
 
-   MAP POPUP
+/* MAP POPUP
 ========================================== */
 
 .leaflet-popup-content-wrapper,
@@ -414,7 +414,7 @@ body {
     color: var(--text);
 }
 
-   LOCATION CARDS
+/* LOCATION CARDS
 ========================================== */
 
 .locations-section {
@@ -507,7 +507,7 @@ body {
     color: var(--text);
 }
 
-   EMPTY AND ERROR STATES
+/* EMPTY AND ERROR STATES
 ========================================== */
 
 .empty-message,
@@ -527,7 +527,7 @@ body {
     border-color: rgba(225, 139, 131, 0.3);
 }
 
-   CLOSING NOTE
+/* CLOSING NOTE
 ========================================== */
 
 .explorer-note {
@@ -570,7 +570,7 @@ body {
     line-height: 1.8;
 }
 
-   FOOTER
+/* FOOTER
 ========================================== */
 
 footer {
@@ -596,7 +596,7 @@ footer p {
     font-size: 10px;
 }
 
-   TABLET
+/* TABLET
 ========================================== */
 
 @media (max-width: 1000px) {
@@ -618,7 +618,7 @@ footer p {
     }
 }
 
-   MOBILE
+/* MOBILE
 ========================================== */
 
 @media (max-width: 800px) {

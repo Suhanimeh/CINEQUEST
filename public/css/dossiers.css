@@ -1,5 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-   CINEQUEST — RESEARCH DOSSIERS
+/* CINEQUEST — RESEARCH DOSSIERS
    Forest Green Editorial Theme
 ========================================== */
 
@@ -34,9 +35,8 @@ body {
     line-height: 1.6;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-   NAVIGATION
+/* NAVIGATION
 ========================================== */
 
 .topbar {
@@ -80,7 +80,7 @@ body {
     color: var(--gold-light);
 }
 
-   MAIN CONTAINER
+/* MAIN CONTAINER
 ========================================== */
 
 .container {
@@ -88,7 +88,7 @@ body {
     margin: 0 auto;
 }
 
-   PAGE HEADER
+/* PAGE HEADER
 ========================================== */
 
 .page-heading {
@@ -154,7 +154,7 @@ body {
     background: var(--gold);
 }
 
-   WORKSPACE INTRODUCTION
+/* WORKSPACE INTRODUCTION
 ========================================== */
 
 .workspace-intro {
@@ -173,7 +173,7 @@ body {
     font-size: 13px;
 }
 
-   MAIN WORKSPACE GRID
+/* MAIN WORKSPACE GRID
 ========================================== */
 
 .workspace {
@@ -215,7 +215,7 @@ body {
     font-weight: 700;
 }
 
-   SECTION HEADINGS
+/* SECTION HEADINGS
 ========================================== */
 
 .section-heading {
@@ -236,7 +236,7 @@ body {
     line-height: 1.8;
 }
 
-   FORM SECTIONS
+/* FORM SECTIONS
 ========================================== */
 
 .form-section {
@@ -333,7 +333,7 @@ select option {
     font-size: 10px;
 }
 
-   FORM BUTTONS
+/* FORM BUTTONS
 ========================================== */
 
 .form-buttons {
@@ -384,7 +384,7 @@ select option {
     color: var(--gold-light);
 }
 
-   DOSSIER COLLECTION
+/* DOSSIER COLLECTION
 ========================================== */
 
 .collection-heading {
@@ -436,7 +436,7 @@ select option {
     gap: 15px;
 }
 
-   DOSSIER CARDS
+/* DOSSIER CARDS
 ========================================== */
 
 .dossier-list > * {
@@ -489,7 +489,7 @@ select option {
     background: rgba(145, 168, 120, 0.12);
 }
 
-   RESEARCH CLOSING SECTION
+/* RESEARCH CLOSING SECTION
 ========================================== */
 
 .research-note {
@@ -531,7 +531,7 @@ select option {
     font-size: 12px;
 }
 
-   FOOTER
+/* FOOTER
 ========================================== */
 
 footer {
@@ -557,7 +557,7 @@ footer p {
     font-size: 10px;
 }
 
-   TABLET
+/* TABLET
 ========================================== */
 
 @media (max-width: 1000px) {
@@ -575,7 +575,7 @@ footer p {
     }
 }
 
-   MOBILE
+/* MOBILE
 ========================================== */
 
 @media (max-width: 650px) {
