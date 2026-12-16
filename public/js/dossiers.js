@@ -2,6 +2,26 @@
 const DOSSIER_API = "/api/research-dossiers";
 const MOVIE_API = "/api/resources?limit=100";
 
+// AUTHENTICATION
+
+const getAuthHeaders = (includeContentType = false) => {
+    const token = localStorage.getItem("token");
+
+    const headers = {};
+
+    if (includeContentType) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    return headers;
+};
+
+// DOM ELEMENTS
+
 const dossierForm = document.getElementById("dossierForm");
 const dossierId = document.getElementById("dossierId");
 const titleInput = document.getElementById("title");
@@ -22,6 +42,8 @@ const errorMessage = document.getElementById("errorMessage");
 
 let dossiers = [];
 
+// HELPERS
+
 const splitLines = (value) => {
     return value
         .split("\n")
@@ -31,12 +53,23 @@ const splitLines = (value) => {
 
 const showMessage = (message, isError = false) => {
     formMessage.textContent = message;
-    formMessage.style.color = isError ? "#d66b6b" : "#c9a45c";
+    formMessage.style.color = isError ? "#e17c7c" : "#c9a45c";
 };
+
+const createTextElement = (tag, className, text) => {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    return element;
+};
+
+// LOAD MOVIES
 
 const loadMovies = async () => {
     try {
-        const response = await fetch(MOVIE_API);
+        const response = await fetch(MOVIE_API, {
+            headers: getAuthHeaders()
+        });
 
         if (!response.ok) {
             throw new Error("Unable to load movies");
@@ -60,12 +93,7 @@ const loadMovies = async () => {
     }
 };
 
-const createTextElement = (tag, className, text) => {
-    const element = document.createElement(tag);
-    element.className = className;
-    element.textContent = text;
-    return element;
-};
+// DISPLAY DOSSIERS
 
 const displayDossiers = () => {
     dossierList.innerHTML = "";
@@ -134,6 +162,7 @@ const displayDossiers = () => {
         const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.textContent = "Edit";
+
         editButton.addEventListener("click", () => {
             editDossier(dossier);
         });
@@ -142,6 +171,7 @@ const displayDossiers = () => {
         deleteButton.type = "button";
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-button";
+
         deleteButton.addEventListener("click", () => {
             deleteDossier(dossier._id);
         });
@@ -154,21 +184,27 @@ const displayDossiers = () => {
     });
 };
 
+// LOAD DOSSIERS
+
 const loadDossiers = async () => {
     loadingMessage.hidden = false;
     emptyMessage.hidden = true;
     errorMessage.hidden = true;
 
     try {
-        const response = await fetch(DOSSIER_API);
-
-        if (!response.ok) {
-            throw new Error("Unable to load research dossiers");
-        }
+        const response = await fetch(DOSSIER_API, {
+            headers: getAuthHeaders()
+        });
 
         const result = await response.json();
 
-        dossiers = Array.isArray(result) ? result : [];
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to load research dossiers");
+        }
+
+        dossiers = Array.isArray(result)
+            ? result
+            : result.data || [];
 
         displayDossiers();
 
@@ -180,6 +216,8 @@ const loadDossiers = async () => {
         errorMessage.textContent = error.message;
     }
 };
+
+// CREATE / UPDATE DOSSIER
 
 dossierForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -200,6 +238,7 @@ dossierForm.addEventListener("submit", async (event) => {
     }
 
     const isEditing = Boolean(id);
+
     const url = isEditing
         ? `${DOSSIER_API}/${id}`
         : DOSSIER_API;
@@ -211,9 +250,7 @@ dossierForm.addEventListener("submit", async (event) => {
 
         const response = await fetch(url, {
             method,
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: getAuthHeaders(true),
             body: JSON.stringify(dossierData)
         });
 
@@ -241,6 +278,8 @@ dossierForm.addEventListener("submit", async (event) => {
     }
 });
 
+// EDIT DOSSIER
+
 const editDossier = (dossier) => {
     dossierId.value = dossier._id;
     titleInput.value = dossier.title || "";
@@ -265,6 +304,8 @@ const editDossier = (dossier) => {
     });
 };
 
+// DELETE DOSSIER
+
 const deleteDossier = async (id) => {
     const confirmed = window.confirm(
         "Are you sure you want to delete this research dossier?"
@@ -276,7 +317,8 @@ const deleteDossier = async (id) => {
 
     try {
         const response = await fetch(`${DOSSIER_API}/${id}`, {
-            method: "DELETE"
+            method: "DELETE",
+            headers: getAuthHeaders()
         });
 
         const result = await response.json();
@@ -299,6 +341,8 @@ const deleteDossier = async (id) => {
     }
 };
 
+// RESET FORM
+
 const resetForm = () => {
     dossierForm.reset();
 
@@ -313,7 +357,17 @@ cancelButton.addEventListener("click", () => {
     showMessage("Editing cancelled.");
 });
 
+// INITIALIZE PAGE
+
 const initializePage = async () => {
+    if (!localStorage.getItem("token")) {
+        showMessage("Please sign in to manage research dossiers.", true);
+        loadingMessage.hidden = true;
+        errorMessage.hidden = false;
+        errorMessage.textContent = "Your login session was not found. Please sign in again.";
+        return;
+    }
+
     await loadMovies();
     await loadDossiers();
 };

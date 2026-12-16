@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Film Intelligence | CineQuest</title>
+
+    <link rel="stylesheet" href="/css/film-intelligence.css">
+
+    <script src="/vendor/chart.js/chart.umd.js"></script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a href="/" class="brand">CINEQUEST</a>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/movies">Movie Library</a>
+            <a href="/research-dossiers">Research Dossiers</a>
+            <a href="/film-explorer">Cinema Explorer</a>
+            <a href="/film-intelligence" class="active">Film Intelligence</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+            <p class="eyebrow">THE COLLECTION, IN PERSPECTIVE</p>
+
+            <h1>Look a little closer.</h1>
+
+            <p>
+                Every collection has a story of its own. Discover yours through
+                genre patterns, release histories, director insights and the
+                ratings behind the films.
+            </p>
+
+            <div class="dashboard-actions">
+                <span id="lastUpdated">Last updated: Not yet loaded</span>
+                <button type="button" id="refreshDashboard">Refresh Data</button>
+            </div>
+        </section>
+
+        <!-- GLOBAL FILTERS -->
+        <section class="filter-panel">
+
+            <div class="section-heading">
+                <p class="eyebrow">MAKE IT YOUR OWN</p>
+                <h2>Find your perspective</h2>
+                <p>
+                    Narrow the collection by release year, genre, director
+                    or rating. Every insight below will follow your selection.
+                </p>
+            </div>
+
+            <div class="filters-grid">
+
+                <div class="filter-group">
+                    <label for="yearFrom">Year From</label>
+                    <input type="number" id="yearFrom" placeholder="e.g. 1990">
+                </div>
+
+                <div class="filter-group">
+                    <label for="yearTo">Year To</label>
+                    <input type="number" id="yearTo" placeholder="e.g. 2025">
+                </div>
+
+                <div class="filter-group">
+                    <label for="genreFilter">Genre</label>
+                    <select id="genreFilter">
+                        <option value="">All Genres</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="directorFilter">Director</label>
+                    <select id="directorFilter">
+                        <option value="">All Directors</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="minRating">Minimum Rating</label>
+                    <input
+                        type="number"
+                        id="minRating"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        placeholder="0"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="maxRating">Maximum Rating</label>
+                    <input
+                        type="number"
+                        id="maxRating"
+                        min="0"
+                        max="10"
+                        step="0.1"
+                        placeholder="10"
+                    >
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+                <button type="button" id="applyFilters">Apply Filters</button>
+                <button type="button" id="resetFilters" class="secondary-button">
+                    Reset Filters
+                </button>
+            </div>
+
+        </section>
+
+        <!-- KPI CARDS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>Total Movies</span>
+                <h2 id="totalMovies">Loading...</h2>
+                <p>Films in this selection</p>
+            </article>
+
+            <article class="stat-card">
+                <span>Average Rating</span>
+                <h2 id="averageRating">Loading...</h2>
+                <p>The collection's average out of 10</p>
+            </article>
+
+            <article class="stat-card">
+                <span>Highest Rating</span>
+                <h2 id="highestRating">Loading...</h2>
+                <p>Highest score in the selection</p>
+            </article>
+
+            <article class="stat-card">
+                <span>Release Period</span>
+                <h2 id="releasePeriod">Loading...</h2>
+                <p>From the earliest to latest release</p>
+            </article>
+
+        </section>
+
+        <!-- GENRE AND YEAR CHARTS -->
+        <section class="charts-grid">
+
+            <article class="chart-card">
+                <div class="section-heading">
+                    <p class="eyebrow">01 / GENRE DISTRIBUTION</p>
+                    <h2>What do we watch?</h2>
+                    <p>
+                        See which genres make up your collection.
+                        Select a genre to take a closer look.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="genreChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <div class="section-heading">
+                    <p class="eyebrow">02 / RELEASE HISTORY</p>
+                    <h2>Stories through the years</h2>
+                    <p>
+                        Follow the collection across release years.
+                        Select a year to explore its films.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="yearChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- DIRECTOR AND RATING CHARTS -->
+        <section class="charts-grid">
+
+            <article class="chart-card">
+                <div class="section-heading">
+                    <p class="eyebrow">03 / DIRECTOR INSIGHTS</p>
+                    <h2>The names behind the camera</h2>
+                    <p>
+                        Discover which directors appear most often
+                        throughout your collection.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="directorChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <div class="section-heading">
+                    <p class="eyebrow">04 / RATING DISTRIBUTION</p>
+                    <h2>How do the films measure up?</h2>
+                    <p>
+                        A closer look at the ratings across the films
+                        you've collected.
+                    </p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="ratingChart"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- MOVIE EXPLORER TABLE -->
+        <section class="top-movies movie-explorer">
+
+            <div class="section-heading">
+                <p class="eyebrow">THE COLLECTION INDEX</p>
+                <h2>Every film, within reach.</h2>
+                <p>
+                    Search the collection, change the order and find
+                    the details behind each entry.
+                </p>
+            </div>
+
+            <div class="table-toolbar">
+
+                <div class="filter-group search-group">
+                    <label for="movieSearch">Search Movies</label>
+                    <input
+                        type="search"
+                        id="movieSearch"
+                        placeholder="A title, a director, a film..."
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortBy">Sort By</label>
+                    <select id="sortBy">
+                        <option value="rating">Rating</option>
+                        <option value="title">Title</option>
+                        <option value="year">Year</option>
+                        <option value="director">Director</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortOrder">Sort Order</label>
+                    <select id="sortOrder">
+                        <option value="desc">Descending</option>
+                        <option value="asc">Ascending</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="pageSize">Rows Per Page</label>
+                    <select id="pageSize">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="table-actions">
+                <button type="button" id="exportCSV" class="secondary-button">
+                    Export CSV
+                </button>
+
+                <span id="movieCount">Loading movie results...</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Movie</th>
+                            <th>Year</th>
+                            <th>Director</th>
+                            <th>Genre</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="movieTableBody">
+                        <tr>
+                            <td colspan="6">Loading movie data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <button type="button" id="previousPage" class="secondary-button">
+                    Previous
+                </button>
+
+                <span id="pageInfo">Page 1</span>
+
+                <button type="button" id="nextPage" class="secondary-button">
+                    Next
+                </button>
+            </div>
+
+        </section>
+
+        <!-- STATUS MESSAGE -->
+        <p id="dashboardMessage" class="message" aria-live="polite">
+            Connecting to Film Intelligence...
+        </p>
+
+    </main>
+
+    <script src="/js/film-intelligence.js"></script>
+
+</body>
+</html>

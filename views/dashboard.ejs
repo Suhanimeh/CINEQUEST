@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineQuest | Dashboard</title>
+    <title>CineQuest | The Film Journal</title>
     <link rel="stylesheet" href="/css/dashboard.css">
 </head>
 <body>
@@ -16,15 +16,15 @@
                 <div class="brand-icon">C</div>
                 <div>
                     <h1>CineQuest</h1>
-                    <span>FILM RESEARCH LAB</span>
+                    <span>THE FILM JOURNAL</span>
                 </div>
             </div>
 
             <nav class="navigation">
-                <p class="nav-label">WORKSPACE</p>
+                <p class="nav-label">YOUR SPACE</p>
 
                 <a href="/" class="nav-link active">
-                    <span>⌂</span> Dashboard
+                    <span>⌂</span> Overview
                 </a>
 
                 <a href="/movies" class="nav-link">
@@ -35,16 +35,24 @@
                     <span>▤</span> Research Dossiers
                 </a>
 
-                <p class="nav-label">DISCOVER</p>
+                <p class="nav-label">BEYOND THE SCREEN</p>
 
                 <a href="/movies" class="nav-link">
-                    <span>⌕</span> Explore Films
+                    <span>⌕</span> Discover Films
+                </a>
+
+                <a href="/film-explorer" class="nav-link">
+                    <span>🌍</span> Cinema Around the World
+                </a>
+
+                <a href="/film-intelligence" class="nav-link">
+                    <span>📊</span> Film Intelligence
                 </a>
             </nav>
 
             <div class="sidebar-bottom">
-                <p>FILM. EXPLORE. DISCOVER.</p>
-                <span>CineQuest Project</span>
+                <p>WATCH CLOSER. LOOK DEEPER.</p>
+                <span>CineQuest Film Project</span>
             </div>
         </aside>
 
@@ -52,118 +60,208 @@
 
             <header class="topbar">
                 <div>
-                    <p class="breadcrumb">WORKSPACE / DASHBOARD</p>
-                    <h2>Dashboard</h2>
+                    <p class="breadcrumb">YOUR SPACE / OVERVIEW</p>
+                    <h2>The Journal</h2>
                 </div>
 
-                <a href="/movies" class="topbar-button">
-                    + Manage Movies
-                </a>
+                <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+                    <div>
+                        <span style="font-size:12px; color:#888;">SIGNED IN AS</span>
+                        <p id="loggedInUser" style="font-weight:600; margin:4px 0 0;">
+                            Loading...
+                        </p>
+                    </div>
+
+                    <button
+                        id="logoutButton"
+                        class="topbar-button"
+                        type="button"
+                        style="border:none; cursor:pointer;"
+                    >
+                        Logout
+                    </button>
+
+                    <a href="/manage-movies" class="topbar-button">
+                        + Manage Movies
+                    </a>
+                </div>
             </header>
 
             <section class="hero">
                 <div class="hero-content">
-                    <span class="eyebrow">YOUR FILM RESEARCH SPACE</span>
+                    <span class="eyebrow">A SPACE FOR THE CURIOUS FILM LOVER</span>
 
-                    <h1>Every film has a<br><span>story worth exploring.</span></h1>
+                    <h1>Some stories stay<br><span>with you long after.</span></h1>
 
                     <p>
-                        Discover movies, explore cinematic details,
-                        organize your thoughts and build meaningful
-                        film research dossiers.
+                        Find films worth your time, follow the stories behind
+                        them, and keep track of the details that make cinema
+                        worth coming back to.
                     </p>
 
                     <div class="hero-actions">
                         <a href="/movies" class="button-primary">
-                            Explore Movie Library
+                            Browse the Collection
                         </a>
 
                         <a href="/research-dossiers" class="button-outline">
-                            View Research Dossiers
+                            Visit Your Research Desk
                         </a>
                     </div>
                 </div>
 
                 <div class="hero-decoration">
                     <div class="film-symbol">C</div>
-                    <span>THE ART OF FILM DISCOVERY</span>
+                    <span>LOOK CLOSER. THERE'S ALWAYS MORE.</span>
                 </div>
             </section>
 
             <section class="section-block">
                 <div class="section-heading">
                     <div>
-                        <span class="eyebrow">YOUR WORKSPACE</span>
-                        <h2>Explore CineQuest</h2>
+                        <span class="eyebrow">A FEW PLACES TO BEGIN</span>
+                        <h2>Inside CineQuest</h2>
                     </div>
-                    <p>Everything you need to explore and research films.</p>
+                    <p>Five ways to explore cinema, one collection at a time.</p>
                 </div>
 
                 <div class="stats-grid">
 
                     <div class="stat-card">
                         <div class="stat-icon">▣</div>
-                        <p class="stat-label">MOVIE COLLECTION</p>
-                        <h3>Explore</h3>
+                        <p class="stat-label">THE COLLECTION</p>
+                        <h3>Browse</h3>
                         <p class="stat-description">
-                            Browse and manage your movie collection.
+                            Revisit familiar favourites or find something
+                            you haven't seen before.
                         </p>
-                        <a href="/movies">Open Movie Library →</a>
+                        <a href="/movies">Enter the Movie Library →</a>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon">▤</div>
-                        <p class="stat-label">RESEARCH WORKSPACE</p>
-                        <h3>Investigate</h3>
+                        <p class="stat-label">YOUR RESEARCH DESK</p>
+                        <h3>Take a Closer Look</h3>
                         <p class="stat-description">
-                            Create research dossiers and record observations.
+                            Gather questions, record observations and
+                            keep your film research in one place.
                         </p>
-                        <a href="/research-dossiers">Open Dossiers →</a>
+                        <a href="/research-dossiers">Open Your Dossiers →</a>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-icon">⌕</div>
-                        <p class="stat-label">FILM DISCOVERY</p>
-                        <h3>Discover</h3>
+                        <p class="stat-label">THE NEXT DISCOVERY</p>
+                        <h3>Find a Story</h3>
                         <p class="stat-description">
-                            Explore films and learn about their details.
+                            Look beyond titles and explore the details
+                            that give each film its character.
                         </p>
-                        <a href="/manage-movies" class="topbar-button">+ Manage Movies</a>
+                        <a href="/movies">Discover Films →</a>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🌍</div>
+                        <p class="stat-label">CINEMA WITHOUT BORDERS</p>
+                        <h3>Where Stories Were Made</h3>
+                        <p class="stat-description">
+                            Travel through real-world filming locations
+                            and see where familiar scenes came to life.
+                        </p>
+                        <a href="/film-explorer">
+                            Explore the World Map →
+                        </a>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <p class="stat-label">THE NUMBERS BEHIND THE STORIES</p>
+                        <h3>Read the Patterns</h3>
+                        <p class="stat-description">
+                            Explore genre patterns, release histories
+                            and audience ratings across the collection.
+                        </p>
+                        <a href="/film-intelligence">
+                            Enter Film Intelligence →
+                        </a>
                     </div>
 
                 </div>
             </section>
 
+            <!-- FEATURED FILMS -->
+            <section class="section-block featured-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">PICKED FROM THE COLLECTION</span>
+                        <h2>On the Screen</h2>
+                    </div>
+
+                    <a href="/movies" class="button-primary">
+                        See the Entire Collection →
+                    </a>
+                </div>
+
+                <p class="featured-description">
+                    A closer look at films from the CineQuest collection.
+                    Every title has a story; here's a place to start.
+                </p>
+
+                <div id="featuredMovies" class="featured-movies-grid">
+                    <p class="featured-loading">
+                        Finding a few films for you...
+                    </p>
+                </div>
+
+                <p class="featured-credit">
+                    Poster images provided by
+                    <a
+                        href="https://www.themoviedb.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        The Movie Database (TMDB)
+                    </a>.
+                </p>
+
+            </section>
+            <!-- END FEATURED FILMS -->
+
             <section class="section-block about-section">
                 <div>
-                    <span class="eyebrow">ABOUT THE PROJECT</span>
-                    <h2>More than a movie collection.</h2>
+                    <span class="eyebrow">THE IDEA BEHIND CINEQUEST</span>
+                    <h2>There is always more to a film.</h2>
                     <p>
-                        CineQuest is a film research and discovery platform
-                        designed to bring movie information and personal
-                        research together. It provides a space to manage
-                        films, investigate their stories and organize
-                        observations through research dossiers.
+                        A film can be a story, a place, a moment in time
+                        or the beginning of a much bigger question.
+                        CineQuest brings movie discovery and research
+                        together: a place to explore a collection,
+                        investigate filming locations, notice patterns
+                        and keep the details worth remembering.
                     </p>
                 </div>
 
                 <div class="about-tag">
                     <span>01</span>
-                    FILM DISCOVERY
+                    DISCOVER
                     <span>02</span>
-                    RESEARCH
+                    INVESTIGATE
                     <span>03</span>
-                    ORGANIZATION
+                    REMEMBER
                 </div>
             </section>
 
             <footer>
-                <span>CineQuest — Film Research and Discovery Lab</span>
-                <span>Explore beyond the screen.</span>
+                <span>CineQuest — A Film Discovery & Research Space</span>
+                <span>There's always another story.</span>
             </footer>
 
         </main>
     </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
 
 </body>
 </html>

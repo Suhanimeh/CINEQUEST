@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back | CineQuest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #101713;
+            color: #f2f0e8;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(145, 168, 120, 0.08);
+            filter: blur(100px);
+            top: -180px;
+            left: -150px;
+            pointer-events: none;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            background: #18221c;
+            padding: 46px 42px;
+            border: 1px solid #344239;
+            border-radius: 14px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            text-align: center;
+            color: #91a878;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        .logo {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 39px;
+            font-weight: 700;
+            color: #e9e5d8;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a5afa3;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 34px;
+        }
+
+        .divider {
+            width: 42px;
+            height: 2px;
+            background: #91a878;
+            margin: 0 auto 32px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #d7ddcf;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            margin-bottom: 22px;
+            border: 1px solid #344239;
+            border-radius: 7px;
+            background: #121b16;
+            color: #f2f0e8;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input::placeholder {
+            color: #788579;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #91a878;
+            box-shadow: 0 0 0 3px rgba(145, 168, 120, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 5px;
+            background: #91a878;
+            color: #142017;
+            border: 1px solid #91a878;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #a9bd8e;
+            border-color: #a9bd8e;
+            transform: translateY(-1px);
+        }
+
+        #message {
+            margin-top: 17px;
+            text-align: center;
+            font-size: 13px;
+            color: #e58b8b;
+            min-height: 18px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 27px;
+            color: #a5afa3;
+            font-size: 13px;
+        }
+
+        .register-link a {
+            color: #c2d1a9;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 3px;
+        }
+
+        .register-link a:hover {
+            color: #e9e5d8;
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #657267;
+            font-size: 11px;
+            margin-top: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 36px 25px;
+            }
+
+            .logo {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <p class="eyebrow">A place for film lovers</p>
+
+        <div class="logo">CineQuest</div>
+
+        <p class="subtitle">
+            Every great film leaves something behind.
+            Come back and find your next one.
+        </p>
+
+        <div class="divider"></div>
+
+        <form id="loginForm">
+
+            <label for="email">Email address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Step inside</button>
+
+        </form>
+
+        <p id="message" role="alert"></p>
+
+        <p class="register-link">
+            New to CineQuest?
+            <a href="/register">Find your way in</a>
+        </p>
+
+        <p class="footer-note">DISCOVER · EXPLORE · REMEMBER</p>
+
+    </div>
+
+    <script src="/js/auth.js"></script>
+
+</body>
+</html>

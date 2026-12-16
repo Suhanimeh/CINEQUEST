@@ -1,87 +1,179 @@
+
 const express = require("express");
+const mongoose = require("mongoose");
 const router = express.Router();
+
 const Dossier = require("../models/dossier");
+const protect = require("../middleware/auth");
 
-// GET all research dossiers
+// All dossier routes require authentication
+router.use(protect);
+
+// GET all dossiers belonging to logged-in user
 router.get("/", async (req, res) => {
-  try {
-    const dossiers = await Dossier.find().populate("movie");
-    res.status(200).json(dossiers);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+    try {
+        const dossiers = await Dossier.find({
+            userId: req.user.id
+        }).populate("movie");
+
+        res.status(200).json({
+            success: true,
+            count: dossiers.length,
+            data: dossiers
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
 });
 
-// GET one research dossier
+// GET one dossier belonging to logged-in user
 router.get("/:id", async (req, res) => {
-  try {
-    const dossier = await Dossier.findById(req.params.id).populate("movie");
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid dossier ID"
+            });
+        }
 
-    if (!dossier) {
-      return res.status(404).json({ message: "Dossier not found" });
+        const dossier = await Dossier.findOne({
+            _id: req.params.id,
+            userId: req.user.id
+        }).populate("movie");
+
+        if (!dossier) {
+            return res.status(404).json({
+                success: false,
+                message: "Dossier not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: dossier
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
     }
-
-    res.status(200).json(dossier);
-  } catch (error) {
-    res.status(400).json({ message: "Invalid dossier ID" });
-  }
 });
 
-// CREATE research dossier
+// CREATE dossier
 router.post("/", async (req, res) => {
-  try {
-    const { title, description, movie, researchQuestions, observations } = req.body;
+    try {
+        const dossier = await Dossier.create({
+            title: req.body.title,
+            description: req.body.description,
+            movie: req.body.movie || undefined,
+            researchQuestions: req.body.researchQuestions || [],
+            observations: req.body.observations || [],
+            userId: req.user.id
+        });
 
-    if (!title || !title.trim()) {
-      return res.status(400).json({ message: "Title is required" });
+        res.status(201).json({
+            success: true,
+            data: dossier
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
     }
-
-    const dossier = await Dossier.create({
-      title,
-      description,
-      movie,
-      researchQuestions,
-      observations
-    });
-
-    res.status(201).json(dossier);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
 });
 
-// UPDATE research dossier
+// UPDATE dossier
 router.put("/:id", async (req, res) => {
-  try {
-    const dossier = await Dossier.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true, runValidators: true }
-    );
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid dossier ID"
+            });
+        }
 
-    if (!dossier) {
-      return res.status(404).json({ message: "Dossier not found" });
+        const updates = {};
+
+        ["title", "description", "movie", "researchQuestions", "observations"]
+            .forEach(field => {
+                if (req.body[field] !== undefined) {
+                    updates[field] = req.body[field];
+                }
+            });
+
+        const dossier = await Dossier.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                userId: req.user.id
+            },
+            updates,
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!dossier) {
+            return res.status(404).json({
+                success: false,
+                message: "Dossier not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: dossier
+        });
+
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
     }
-
-    res.status(200).json(dossier);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
 });
 
-// DELETE research dossier
+// DELETE dossier
 router.delete("/:id", async (req, res) => {
-  try {
-    const dossier = await Dossier.findByIdAndDelete(req.params.id);
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid dossier ID"
+            });
+        }
 
-    if (!dossier) {
-      return res.status(404).json({ message: "Dossier not found" });
+        const dossier = await Dossier.findOneAndDelete({
+            _id: req.params.id,
+            userId: req.user.id
+        });
+
+        if (!dossier) {
+            return res.status(404).json({
+                success: false,
+                message: "Dossier not found"
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Dossier deleted successfully"
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
     }
-
-    res.status(200).json({ message: "Dossier deleted successfully" });
-  } catch (error) {
-    res.status(400).json({ message: "Invalid dossier ID" });
-  }
 });
 
 module.exports = router;

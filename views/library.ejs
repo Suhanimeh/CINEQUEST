@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineQuest | Movie Library</title>
+    <title>CineQuest | The Film Collection</title>
     <link rel="stylesheet" href="/css/library.css">
 </head>
 <body>
@@ -16,23 +16,23 @@
                 <div class="brand-icon">C</div>
                 <div>
                     <h1>CineQuest</h1>
-                    <span>FILM RESEARCH LAB</span>
+                    <span>THE FILM JOURNAL</span>
                 </div>
             </a>
 
             <nav class="navigation">
-                <p class="nav-label">WORKSPACE</p>
-                <a href="/" class="nav-link"><span>⌂</span> Dashboard</a>
+                <p class="nav-label">YOUR SPACE</p>
+                <a href="/" class="nav-link"><span>⌂</span> Overview</a>
                 <a href="/movies" class="nav-link active"><span>▣</span> Movie Library</a>
                 <a href="/research-dossiers" class="nav-link"><span>▤</span> Research Dossiers</a>
 
-                <p class="nav-label">DISCOVER</p>
+                <p class="nav-label">BEYOND THE SCREEN</p>
                 <a href="/movies" class="nav-link"><span>⌕</span> Explore Films</a>
             </nav>
 
             <div class="sidebar-bottom">
-                <p>FILM. EXPLORE. DISCOVER.</p>
-                <span>CineQuest Project</span>
+                <p>FOR THE LOVE OF FILM.</p>
+                <span>A collection of stories.</span>
             </div>
         </aside>
 
@@ -40,19 +40,19 @@
 
             <header class="topbar">
                 <div>
-                    <p class="breadcrumb">WORKSPACE / MOVIE LIBRARY</p>
+                    <p class="breadcrumb">YOUR SPACE / THE COLLECTION</p>
                     <h2>Movie Library</h2>
                 </div>
 
-                <a href="/manage-movies" class="topbar-button">Manage Movies</a>
+                <a href="/manage-movies" class="topbar-button">Manage Collection</a>
             </header>
 
             <section class="library-intro">
-                <span class="eyebrow">THE COLLECTION</span>
-                <h1>Discover the world of <span>cinema.</span></h1>
+                <span class="eyebrow">A WORLD OF STORIES</span>
+                <h1>Every film has a <span>place here.</span></h1>
                 <p>
-                    Browse films, explore genres and discover the stories
-                    behind your movie collection.
+                    From familiar favourites to films waiting to be discovered,
+                    take a look through the stories in your collection.
                 </p>
             </section>
 
@@ -63,7 +63,7 @@
                     <input
                         type="search"
                         id="searchInput"
-                        placeholder="Search movies by title or director..."
+                        placeholder="Find a film by title or director..."
                     >
                 </div>
 
@@ -71,7 +71,7 @@
                     <input
                         type="text"
                         id="genreFilter"
-                        placeholder="Filter by genre"
+                        placeholder="Explore a genre"
                     >
 
                     <input
@@ -91,8 +91,8 @@
                         <option value="desc">Descending</option>
                     </select>
 
-                    <button id="filterButton">Apply Filters</button>
-                    <button id="resetButton" class="reset-button">Reset</button>
+                    <button id="filterButton">Find Films</button>
+                    <button id="resetButton" class="reset-button">Clear Filters</button>
                 </div>
 
             </section>
@@ -101,15 +101,15 @@
 
                 <div class="collection-heading">
                     <div>
-                        <span class="eyebrow">YOUR COLLECTION</span>
-                        <h2>Explore Films</h2>
+                        <span class="eyebrow">THE LINEUP</span>
+                        <h2>Films Worth a Look</h2>
                     </div>
 
                     <p id="movieCount">Loading collection...</p>
                 </div>
 
-                <p id="loadingMessage">Loading movies...</p>
-                <p id="emptyMessage" hidden>No movies found. Try changing your search or filters.</p>
+                <p id="loadingMessage">Gathering the films...</p>
+                <p id="emptyMessage" hidden>No films found this time. Try another search or adjust your filters.</p>
                 <p id="errorMessage" hidden></p>
 
                 <div id="movieGrid" class="movie-grid"></div>
@@ -123,8 +123,8 @@
             </section>
 
             <footer>
-                <span>CineQuest — Film Research and Discovery Lab</span>
-                <span>Explore beyond the screen.</span>
+                <span>CineQuest — A home for film discovery.</span>
+                <span>There's always another story.</span>
             </footer>
 
         </main>
@@ -134,3 +134,4 @@
 
 </body>
 </html>
+

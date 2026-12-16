@@ -1,8 +1,6 @@
 
-// ==================================================
 // CineQuest - Movie Management Frontend
 // Connects the EJS page to the existing Movie API
-// ==================================================
 
 const API_URL = "/api/resources";
 const MOVIES_PER_PAGE = 10;

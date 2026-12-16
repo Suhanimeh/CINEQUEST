@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineQuest | Movie Management</title>
+    <title>Manage Your Films | CineQuest</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -12,19 +12,22 @@
     <header class="header">
         <div class="header-content">
             <h1>CineQuest</h1>
-            <p>Film Research and Discovery Lab</p>
+            <p>A home for films worth keeping.</p>
         </div>
     </header>
 
     <main class="container">
 
         <section class="welcome-section">
-            <h2>Movie Management</h2>
-            <p>Explore, organize and manage your movie collection.</p>
+            <h2>Behind the Collection</h2>
+            <p>
+                Every collection starts somewhere. Add a new discovery,
+                revisit an old favourite, or keep the details of a film just right.
+            </p>
         </section>
 
         <section class="form-section">
-            <h2 id="formTitle">Add a New Movie</h2>
+            <h2 id="formTitle">Add a Film to the Collection</h2>
 
             <form id="movieForm">
                 <div class="form-grid">
@@ -35,7 +38,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="title">Movie Title *</label>
+                        <label for="title">Film Title *</label>
                         <input type="text" id="title" required>
                     </div>
 
@@ -79,8 +82,8 @@
 
             <div class="section-heading">
                 <div>
-                    <h2>Movie Collection</h2>
-                    <p>Browse and manage your saved movies.</p>
+                    <h2>The Film Collection</h2>
+                    <p>All the films you've saved, gathered in one place.</p>
                 </div>
                 <span id="movieCount">Loading...</span>
             </div>
@@ -88,17 +91,17 @@
             <div class="filter-section">
 
                 <div class="form-group">
-                    <label for="genreFilter">Filter by Genre</label>
+                    <label for="genreFilter">Find by Genre</label>
                     <input type="text" id="genreFilter" placeholder="e.g. Drama">
                 </div>
 
                 <div class="form-group">
-                    <label for="yearFilter">Filter by Year</label>
+                    <label for="yearFilter">Find by Release Year</label>
                     <input type="number" id="yearFilter" placeholder="e.g. 2020">
                 </div>
 
                 <div class="form-group">
-                    <label for="sortBy">Sort By</label>
+                    <label for="sortBy">Arrange By</label>
                     <select id="sortBy">
                         <option value="title">Title</option>
                         <option value="year">Year</option>
@@ -114,12 +117,12 @@
                     </select>
                 </div>
 
-                <button type="button" id="filterButton">Apply Filters</button>
-                <button type="button" id="resetButton" class="secondary-button">Reset</button>
+                <button type="button" id="filterButton">Find Films</button>
+                <button type="button" id="resetButton" class="secondary-button">Clear Filters</button>
 
             </div>
 
-            <div id="loadingMessage">Loading movies...</div>
+            <div id="loadingMessage">Gathering your collection...</div>
 
             <div class="table-wrapper">
                 <table>
@@ -139,7 +142,7 @@
                 </table>
             </div>
 
-            <p id="emptyMessage" hidden>No movies found.</p>
+            <p id="emptyMessage" hidden>No films found. Try another search or add a new film.</p>
 
             <div class="pagination">
                 <button type="button" id="previousButton">Previous</button>
@@ -152,7 +155,7 @@
     </main>
 
     <footer>
-        <p>CineQuest – Film Research and Discovery Lab</p>
+        <p>CineQuest — Every film has a story. Keep yours close.</p>
     </footer>
 
     <script src="/js/movies.js"></script>

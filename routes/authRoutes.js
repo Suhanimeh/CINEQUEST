@@ -139,14 +139,21 @@ router.post("/login", async (req, res) => {
             process.env.JWT_SECRET,
             { expiresIn: "1h" }
         );
+res.cookie("cinequestToken", token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 60 * 60 * 1000,
+    path: "/"
+});
 
-        return res.status(200).json({
-            success: true,
-            message: "Login successful",
-            token,
-            expiresIn: "1h",
-            user: safeUser(user)
-        });
+return res.status(200).json({
+    success: true,
+    message: "Login successful",
+    token,
+    expiresIn: "1h",
+    user: safeUser(user)
+});
 
     } catch (error) {
         console.error("Login error:", error);
@@ -157,7 +164,20 @@ router.post("/login", async (req, res) => {
         });
     }
 });
+// POST /api/auth/logout
+router.post("/logout", (req, res) => {
+    res.clearCookie("cinequestToken", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/"
+    });
 
+    return res.status(200).json({
+        success: true,
+        message: "Logged out successfully."
+    });
+});
 // GET /api/auth/me
 router.get("/me", protect, async (req, res) => {
     try {

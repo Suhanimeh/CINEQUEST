@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Explorer | CineQuest</title>
+
+    <link rel="stylesheet" href="/css/film-explorer.css">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="/" class="brand">CINEQUEST<span>.</span></a>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/movies">Movie Library</a>
+            <a href="/research-dossiers">Research Dossiers</a>
+            <a href="/film-explorer" class="active">Cinema Explorer</a>
+        </nav>
+    </header>
+
+    <main class="explorer-container">
+
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">CINEQUEST / BEYOND THE FRAME</p>
+
+                <h1>Every film leaves<br><span>a trace somewhere.</span></h1>
+
+                <p>
+                    From familiar streets to places you've never heard of,
+                    discover the real-world locations behind the stories
+                    that made it to the screen.
+                </p>
+            </div>
+
+            <div class="hero-decoration">
+                <span class="hero-decoration-label">THE WORLD IS A FILM SET</span>
+                <span class="hero-decoration-line"></span>
+                <span class="hero-decoration-number">CQ / 03</span>
+            </div>
+        </section>
+
+        <section class="explorer-intro">
+            <div>
+                <p class="eyebrow">TAKE A CLOSER LOOK</p>
+                <h2>Find the places behind the pictures.</h2>
+                <p>
+                    Search by city or country, then explore the map
+                    to see where your favourite stories were filmed.
+                </p>
+            </div>
+        </section>
+
+        <section class="search-panel">
+            <div class="search-heading">
+                <span class="panel-index">01</span>
+                <div>
+                    <h2>Choose a destination</h2>
+                    <p>Know a place? Let's see what was filmed there.</p>
+                </div>
+            </div>
+
+            <div class="search-controls">
+                <div class="search-field">
+                    <label for="citySearch">CITY</label>
+                    <input
+                        type="text"
+                        id="citySearch"
+                        placeholder="Try Philadelphia..."
+                    >
+                </div>
+
+                <div class="search-field">
+                    <label for="countrySearch">COUNTRY</label>
+                    <input
+                        type="text"
+                        id="countrySearch"
+                        placeholder="Try Canada..."
+                    >
+                </div>
+
+                <button id="searchLocations">Explore Locations</button>
+                <button id="resetLocations" class="reset-button">Clear Search</button>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="map-heading">
+                <div>
+                    <p class="eyebrow">02 / THE WORLD, ON LOCATION</p>
+                    <h2>Where the story happened.</h2>
+                    <p>Choose a marker to discover the film and place behind it.</p>
+                </div>
+
+                <span id="locationCount">Loading locations...</span>
+            </div>
+
+            <div class="map-frame">
+                <div id="cinemaMap"></div>
+            </div>
+        </section>
+
+        <section class="locations-section">
+            <div class="locations-heading">
+                <div>
+                    <p class="eyebrow">03 / THE LOCATION ARCHIVE</p>
+                    <h2>Places worth discovering.</h2>
+                    <p>
+                        Each location has a story of its own.
+                        Here are the places currently in the collection.
+                    </p>
+                </div>
+            </div>
+
+            <div id="locationResults" class="location-grid">
+                <p>Gathering filming locations...</p>
+            </div>
+        </section>
+
+        <section class="explorer-note">
+            <span class="explorer-note-mark">CQ</span>
+            <div>
+                <p class="eyebrow">BEYOND THE SCREEN</p>
+                <h3>Sometimes the best part of a film is finding where it began.</h3>
+                <p>
+                    A street, a skyline, a quiet corner of the world.
+                    Cinema has a way of making places unforgettable.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>CINEQUEST</span>
+        <p>© 2026 CineQuest — Made for the curious film lover.</p>
+    </footer>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/js/film-explorer.js"></script>
+    <script src="/js/dossiers-auth.js"></script>
+
+</body>
+</html>

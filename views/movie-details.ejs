@@ -10,9 +10,9 @@
 <body>
 
     <header class="topbar">
-        <a href="/movies" class="back-link">← Back to Movie Library</a>
+        <a href="/movies" class="back-link">← Return to the Collection</a>
         <a href="/" class="brand">CINEQUEST</a>
-        <a href="/manage-movies" class="manage-link">Manage Movies</a>
+        <a href="/manage-movies" class="manage-link">Manage Collection</a>
     </header>
 
     <main class="details-container">
@@ -23,12 +23,12 @@
                 <% if (movie.imageUrl) { %>
                     <img src="<%= movie.imageUrl %>" alt="<%= movie.title %> poster">
                 <% } else { %>
-                    <div class="poster-placeholder">No Poster Available</div>
+                    <div class="poster-placeholder">A Story Yet to Be Pictured</div>
                 <% } %>
             </div>
 
             <div class="movie-information">
-                <p class="eyebrow">CINEQUEST FILM PROFILE</p>
+                <p class="eyebrow">FROM THE CINEQUEST COLLECTION</p>
 
                 <h1><%= movie.title %></h1>
 
@@ -49,7 +49,7 @@
                 <div class="information-divider"></div>
 
                 <div class="detail-item">
-                    <span class="detail-label">DIRECTOR</span>
+                    <span class="detail-label">BEHIND THE CAMERA</span>
                     <p><%= movie.director || "Not available" %></p>
                 </div>
 
@@ -63,35 +63,35 @@
                 </div>
 
                 <div class="detail-item">
-                    <span class="detail-label">RECORD ID</span>
+                    <span class="detail-label">COLLECTION REFERENCE</span>
                     <p><%= movie.id %></p>
                 </div>
 
                 <a href="/manage-movies" class="edit-button">
-                    Manage Movie Records
+                    Manage This Film
                 </a>
             </div>
 
         </section>
 
         <section class="research-section">
-            <p class="eyebrow">BEYOND THE SCREEN</p>
-            <h2>Explore the Film</h2>
+            <p class="eyebrow">LOOK A LITTLE CLOSER</p>
+            <h2>There's more to every story.</h2>
             <p>
-                This is your starting point for researching the film,
-                exploring its themes, and recording observations.
-                CineQuest brings movie discovery and film research together.
+                A film doesn't end when the credits roll. Explore its ideas,
+                follow the questions it leaves behind, and keep your own
+                observations somewhere worth returning to.
             </p>
 
             <a href="/research-dossiers" class="research-link">
-                Explore Research Dossiers →
+                Continue into Film Research →
             </a>
         </section>
 
     </main>
 
     <footer>
-        <p>© 2026 CineQuest — Film Research and Discovery Lab</p>
+        <p>© 2026 CineQuest — Made for the curious film lover.</p>
     </footer>
 
 </body>

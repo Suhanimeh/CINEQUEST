@@ -1,0 +1,1315 @@
+{
+  "summary": {
+    "totalRecords": 150,
+    "postersMatched": 35,
+    "directorsMatched": 49,
+    "yearsCorrectedOrVerified": 64,
+    "filmsMatchedToLocationCatalogue": 49,
+    "recordsWithFilmingLocations": 49,
+    "totalFilmingLocationEntries": 76
+  },
+  "matchingRules": [
+    "Matches were made using normalized movie titles and title variants with leading/trailing articles.",
+    "Where multiple films share a title, release year was used to disambiguate when a supported year was available.",
+    "Only poster URLs present in the uploaded 9000plus.csv file were used.",
+    "Only director and filming-location records present in the supplied Wikidata-based filming-location dataset were used.",
+    "No missing poster, director, or filming location was invented."
+  ],
+  "sources": [
+    {
+      "file": "9000plus.csv",
+      "usedFor": "TMDB poster URLs, release dates, titles and metadata"
+    },
+    {
+      "file": "tmdb_5000_movies.csv",
+      "usedFor": "TMDB movie titles, release dates, genres and metadata; this file does not contain director credits or poster paths"
+    },
+    {
+      "file": "film-locations_data_and_code.zip",
+      "usedFor": "Wikidata-based film titles, years, directors, filming locations and coordinates"
+    },
+    {
+      "file": "CINEQUEST/data/dataset.json",
+      "usedFor": "Original 150 CineQuest records"
+    }
+  ],
+  "unmatchedPosters": [
+    {
+      "id": 1,
+      "title": "Our Life (La nostra vita)"
+    },
+    {
+      "id": 2,
+      "title": "That Certain Woman"
+    },
+    {
+      "id": 4,
+      "title": "Ruby in Paradise"
+    },
+    {
+      "id": 5,
+      "title": "Truth or Die"
+    },
+    {
+      "id": 6,
+      "title": "Big Brown Eyes"
+    },
+    {
+      "id": 8,
+      "title": "Suez"
+    },
+    {
+      "id": 9,
+      "title": "We Are Young. We Are Strong."
+    },
+    {
+      "id": 11,
+      "title": "Riot Club, The"
+    },
+    {
+      "id": 12,
+      "title": "Year of the Hare, The (Jäniksen vuosi)"
+    },
+    {
+      "id": 13,
+      "title": "We Won't Grow Old Together (Nous ne vieillirons pas ensemble)"
+    },
+    {
+      "id": 14,
+      "title": "Dudley Do-Right"
+    },
+    {
+      "id": 15,
+      "title": "Slumber Party Massacre III"
+    },
+    {
+      "id": 16,
+      "title": "Grand Maneuver, The (Les grandes manoeuvres)"
+    },
+    {
+      "id": 17,
+      "title": "In Her Shoes"
+    },
+    {
+      "id": 20,
+      "title": "Two Drifters (Odete)"
+    },
+    {
+      "id": 21,
+      "title": "Letter to Elia, A"
+    },
+    {
+      "id": 23,
+      "title": "Frozen Planet"
+    },
+    {
+      "id": 24,
+      "title": "Battlefield Earth"
+    },
+    {
+      "id": 25,
+      "title": "I Want Candy"
+    },
+    {
+      "id": 26,
+      "title": "Duel in the Sun"
+    },
+    {
+      "id": 27,
+      "title": "Missing Picture, The (L'image manquante)"
+    },
+    {
+      "id": 28,
+      "title": "Animated Motion: Part 5"
+    },
+    {
+      "id": 29,
+      "title": "Gatekeepers, The"
+    },
+    {
+      "id": 30,
+      "title": "Rendezvous"
+    },
+    {
+      "id": 31,
+      "title": "2 ou 3 choses que je sais d'elle (2 or 3 Things I Know About Her)"
+    },
+    {
+      "id": 32,
+      "title": "Charleston"
+    },
+    {
+      "id": 34,
+      "title": "Himalaya (Himalaya - l'enfance d'un chef)"
+    },
+    {
+      "id": 35,
+      "title": "Italian for Beginners (Italiensk for begyndere)"
+    },
+    {
+      "id": 36,
+      "title": "Circle of Iron"
+    },
+    {
+      "id": 38,
+      "title": "Story of Luke, The"
+    },
+    {
+      "id": 39,
+      "title": "Girls Town"
+    },
+    {
+      "id": 41,
+      "title": "We Are Young. We Are Strong."
+    },
+    {
+      "id": 42,
+      "title": "Bread and Alley (Nan va Koutcheh)"
+    },
+    {
+      "id": 43,
+      "title": "Bustin' Down the Door"
+    },
+    {
+      "id": 44,
+      "title": "Lords of Flatbush, The"
+    },
+    {
+      "id": 45,
+      "title": "Thunder Bay"
+    },
+    {
+      "id": 46,
+      "title": "Anna: 6-18 (Anna: Ot shesti do vosemnadtsati)"
+    },
+    {
+      "id": 47,
+      "title": "Behind Enemy Lines: Colombia (Behind Enemy Lines 3: Ghost Watch)"
+    },
+    {
+      "id": 50,
+      "title": "Three (a.k.a. 3 Extremes II) (Saam gaang)"
+    },
+    {
+      "id": 51,
+      "title": "Flicker (Flimmer)"
+    },
+    {
+      "id": 52,
+      "title": "Monty Python's The Meaning of Life"
+    },
+    {
+      "id": 54,
+      "title": "TINY: A Story About Living Small"
+    },
+    {
+      "id": 55,
+      "title": "Bitter Sweet"
+    },
+    {
+      "id": 56,
+      "title": "Sasquatch: The Legend of Bigfoot"
+    },
+    {
+      "id": 57,
+      "title": "The Beales of Grey Gardens"
+    },
+    {
+      "id": 58,
+      "title": "Kivski Freski"
+    },
+    {
+      "id": 59,
+      "title": "Girls on the Road (a.k.a. Hot Summer Week)"
+    },
+    {
+      "id": 60,
+      "title": "Bohème, La"
+    },
+    {
+      "id": 61,
+      "title": "Lego: The Adventures of Clutch Powers"
+    },
+    {
+      "id": 62,
+      "title": "The Rise"
+    },
+    {
+      "id": 63,
+      "title": "Groove Tube, The"
+    },
+    {
+      "id": 64,
+      "title": "Beautiful"
+    },
+    {
+      "id": 65,
+      "title": "Virus X"
+    },
+    {
+      "id": 66,
+      "title": "Minus Man, The"
+    },
+    {
+      "id": 67,
+      "title": "The Law of the Weakest"
+    },
+    {
+      "id": 68,
+      "title": "Jesse Stone: Thin Ice"
+    },
+    {
+      "id": 69,
+      "title": "Man You Had in Mind, The"
+    },
+    {
+      "id": 70,
+      "title": "Rude Awakening"
+    },
+    {
+      "id": 72,
+      "title": "When in Rome"
+    },
+    {
+      "id": 74,
+      "title": "Jackpot 2"
+    },
+    {
+      "id": 75,
+      "title": "Burma Conspiracy, The (Largo Winch II)"
+    },
+    {
+      "id": 77,
+      "title": "Baghead"
+    },
+    {
+      "id": 78,
+      "title": "Bambi 2"
+    },
+    {
+      "id": 79,
+      "title": "Syndromes and a Century (Sang sattawat)"
+    },
+    {
+      "id": 80,
+      "title": "Lola Versus"
+    },
+    {
+      "id": 81,
+      "title": "Searching for Sugar Man"
+    },
+    {
+      "id": 84,
+      "title": "Goemon"
+    },
+    {
+      "id": 85,
+      "title": "Slipping-Down Life, A"
+    },
+    {
+      "id": 86,
+      "title": "Falling Up"
+    },
+    {
+      "id": 89,
+      "title": "Tube Tales"
+    },
+    {
+      "id": 90,
+      "title": "Return of the Street Fighter (Satsujin ken 2)"
+    },
+    {
+      "id": 93,
+      "title": "It's My Mother's Birthday Today"
+    },
+    {
+      "id": 94,
+      "title": "Bitter Creek"
+    },
+    {
+      "id": 95,
+      "title": "Holly"
+    },
+    {
+      "id": 96,
+      "title": "Summer Holiday"
+    },
+    {
+      "id": 98,
+      "title": "Lost in Austen"
+    },
+    {
+      "id": 100,
+      "title": "36 fillette"
+    },
+    {
+      "id": 102,
+      "title": "The Duke of Burgundy"
+    },
+    {
+      "id": 103,
+      "title": "Curdled"
+    },
+    {
+      "id": 104,
+      "title": "Mystery Science Theater 3000: The Movie"
+    },
+    {
+      "id": 105,
+      "title": "New Orleans Uncensored"
+    },
+    {
+      "id": 106,
+      "title": "Lisbon Story"
+    },
+    {
+      "id": 107,
+      "title": "Sugarbaby"
+    },
+    {
+      "id": 108,
+      "title": "Kummeli Stories"
+    },
+    {
+      "id": 110,
+      "title": "Fagbug"
+    },
+    {
+      "id": 111,
+      "title": "Elstree Calling"
+    },
+    {
+      "id": 112,
+      "title": "It Came from Outer Space"
+    },
+    {
+      "id": 113,
+      "title": "National Lampoon's Van Wilder: The Rise of Taj"
+    },
+    {
+      "id": 114,
+      "title": "Tall Tale"
+    },
+    {
+      "id": 117,
+      "title": "Maniacts"
+    },
+    {
+      "id": 118,
+      "title": "Of Human Hearts"
+    },
+    {
+      "id": 119,
+      "title": "One Foot in Heaven"
+    },
+    {
+      "id": 120,
+      "title": "Sunburn"
+    },
+    {
+      "id": 121,
+      "title": "Road House"
+    },
+    {
+      "id": 124,
+      "title": "Three Stars"
+    },
+    {
+      "id": 125,
+      "title": "Hotel"
+    },
+    {
+      "id": 126,
+      "title": "Rusty Knife (Sabita naifu)"
+    },
+    {
+      "id": 127,
+      "title": "Conman (Du Xia 1999)"
+    },
+    {
+      "id": 129,
+      "title": "Pekka ja Pätkä puistotäteinä"
+    },
+    {
+      "id": 130,
+      "title": "Cutie and the Boxer"
+    },
+    {
+      "id": 131,
+      "title": "Beautiful Country, The"
+    },
+    {
+      "id": 133,
+      "title": "Fifty Dead Men Walking"
+    },
+    {
+      "id": 134,
+      "title": "3 Needles"
+    },
+    {
+      "id": 135,
+      "title": "5x2"
+    },
+    {
+      "id": 136,
+      "title": "Shepherd"
+    },
+    {
+      "id": 137,
+      "title": "Tenant, The (Locataire, Le)"
+    },
+    {
+      "id": 138,
+      "title": "Laputa: Castle in the Sky (Tenkû no shiro Rapyuta)"
+    },
+    {
+      "id": 139,
+      "title": "Affluenza"
+    },
+    {
+      "id": 140,
+      "title": "Goemon"
+    },
+    {
+      "id": 142,
+      "title": "Hollywood Revue of 1929, The"
+    },
+    {
+      "id": 143,
+      "title": "Egyptian, The"
+    },
+    {
+      "id": 144,
+      "title": "Unprecedented: The 2000 Presidential Election"
+    },
+    {
+      "id": 146,
+      "title": "Sitting Bull"
+    },
+    {
+      "id": 148,
+      "title": "Bond Girls Are Forever"
+    },
+    {
+      "id": 149,
+      "title": "Ski Patrol"
+    }
+  ],
+  "unmatchedDirectors": [
+    {
+      "id": 1,
+      "title": "Our Life (La nostra vita)"
+    },
+    {
+      "id": 2,
+      "title": "That Certain Woman"
+    },
+    {
+      "id": 3,
+      "title": "Gone Nutty"
+    },
+    {
+      "id": 5,
+      "title": "Truth or Die"
+    },
+    {
+      "id": 6,
+      "title": "Big Brown Eyes"
+    },
+    {
+      "id": 8,
+      "title": "Suez"
+    },
+    {
+      "id": 9,
+      "title": "We Are Young. We Are Strong."
+    },
+    {
+      "id": 11,
+      "title": "Riot Club, The"
+    },
+    {
+      "id": 12,
+      "title": "Year of the Hare, The (Jäniksen vuosi)"
+    },
+    {
+      "id": 13,
+      "title": "We Won't Grow Old Together (Nous ne vieillirons pas ensemble)"
+    },
+    {
+      "id": 15,
+      "title": "Slumber Party Massacre III"
+    },
+    {
+      "id": 16,
+      "title": "Grand Maneuver, The (Les grandes manoeuvres)"
+    },
+    {
+      "id": 19,
+      "title": "Stoker"
+    },
+    {
+      "id": 21,
+      "title": "Letter to Elia, A"
+    },
+    {
+      "id": 23,
+      "title": "Frozen Planet"
+    },
+    {
+      "id": 25,
+      "title": "I Want Candy"
+    },
+    {
+      "id": 27,
+      "title": "Missing Picture, The (L'image manquante)"
+    },
+    {
+      "id": 28,
+      "title": "Animated Motion: Part 5"
+    },
+    {
+      "id": 29,
+      "title": "Gatekeepers, The"
+    },
+    {
+      "id": 30,
+      "title": "Rendezvous"
+    },
+    {
+      "id": 31,
+      "title": "2 ou 3 choses que je sais d'elle (2 or 3 Things I Know About Her)"
+    },
+    {
+      "id": 32,
+      "title": "Charleston"
+    },
+    {
+      "id": 33,
+      "title": "Misery"
+    },
+    {
+      "id": 35,
+      "title": "Italian for Beginners (Italiensk for begyndere)"
+    },
+    {
+      "id": 39,
+      "title": "Girls Town"
+    },
+    {
+      "id": 41,
+      "title": "We Are Young. We Are Strong."
+    },
+    {
+      "id": 42,
+      "title": "Bread and Alley (Nan va Koutcheh)"
+    },
+    {
+      "id": 43,
+      "title": "Bustin' Down the Door"
+    },
+    {
+      "id": 46,
+      "title": "Anna: 6-18 (Anna: Ot shesti do vosemnadtsati)"
+    },
+    {
+      "id": 47,
+      "title": "Behind Enemy Lines: Colombia (Behind Enemy Lines 3: Ghost Watch)"
+    },
+    {
+      "id": 51,
+      "title": "Flicker (Flimmer)"
+    },
+    {
+      "id": 54,
+      "title": "TINY: A Story About Living Small"
+    },
+    {
+      "id": 55,
+      "title": "Bitter Sweet"
+    },
+    {
+      "id": 56,
+      "title": "Sasquatch: The Legend of Bigfoot"
+    },
+    {
+      "id": 57,
+      "title": "The Beales of Grey Gardens"
+    },
+    {
+      "id": 58,
+      "title": "Kivski Freski"
+    },
+    {
+      "id": 59,
+      "title": "Girls on the Road (a.k.a. Hot Summer Week)"
+    },
+    {
+      "id": 60,
+      "title": "Bohème, La"
+    },
+    {
+      "id": 61,
+      "title": "Lego: The Adventures of Clutch Powers"
+    },
+    {
+      "id": 63,
+      "title": "Groove Tube, The"
+    },
+    {
+      "id": 65,
+      "title": "Virus X"
+    },
+    {
+      "id": 66,
+      "title": "Minus Man, The"
+    },
+    {
+      "id": 67,
+      "title": "The Law of the Weakest"
+    },
+    {
+      "id": 68,
+      "title": "Jesse Stone: Thin Ice"
+    },
+    {
+      "id": 69,
+      "title": "Man You Had in Mind, The"
+    },
+    {
+      "id": 71,
+      "title": "Hot Fuzz"
+    },
+    {
+      "id": 73,
+      "title": "Wishmaster 3: Beyond the Gates of Hell"
+    },
+    {
+      "id": 74,
+      "title": "Jackpot 2"
+    },
+    {
+      "id": 75,
+      "title": "Burma Conspiracy, The (Largo Winch II)"
+    },
+    {
+      "id": 77,
+      "title": "Baghead"
+    },
+    {
+      "id": 78,
+      "title": "Bambi 2"
+    },
+    {
+      "id": 79,
+      "title": "Syndromes and a Century (Sang sattawat)"
+    },
+    {
+      "id": 80,
+      "title": "Lola Versus"
+    },
+    {
+      "id": 81,
+      "title": "Searching for Sugar Man"
+    },
+    {
+      "id": 83,
+      "title": "The Gruffalo's Child"
+    },
+    {
+      "id": 84,
+      "title": "Goemon"
+    },
+    {
+      "id": 85,
+      "title": "Slipping-Down Life, A"
+    },
+    {
+      "id": 86,
+      "title": "Falling Up"
+    },
+    {
+      "id": 88,
+      "title": "Greenberg"
+    },
+    {
+      "id": 89,
+      "title": "Tube Tales"
+    },
+    {
+      "id": 90,
+      "title": "Return of the Street Fighter (Satsujin ken 2)"
+    },
+    {
+      "id": 93,
+      "title": "It's My Mother's Birthday Today"
+    },
+    {
+      "id": 94,
+      "title": "Bitter Creek"
+    },
+    {
+      "id": 95,
+      "title": "Holly"
+    },
+    {
+      "id": 96,
+      "title": "Summer Holiday"
+    },
+    {
+      "id": 98,
+      "title": "Lost in Austen"
+    },
+    {
+      "id": 100,
+      "title": "36 fillette"
+    },
+    {
+      "id": 101,
+      "title": "Secondhand Lions"
+    },
+    {
+      "id": 102,
+      "title": "The Duke of Burgundy"
+    },
+    {
+      "id": 103,
+      "title": "Curdled"
+    },
+    {
+      "id": 104,
+      "title": "Mystery Science Theater 3000: The Movie"
+    },
+    {
+      "id": 105,
+      "title": "New Orleans Uncensored"
+    },
+    {
+      "id": 106,
+      "title": "Lisbon Story"
+    },
+    {
+      "id": 107,
+      "title": "Sugarbaby"
+    },
+    {
+      "id": 108,
+      "title": "Kummeli Stories"
+    },
+    {
+      "id": 110,
+      "title": "Fagbug"
+    },
+    {
+      "id": 111,
+      "title": "Elstree Calling"
+    },
+    {
+      "id": 113,
+      "title": "National Lampoon's Van Wilder: The Rise of Taj"
+    },
+    {
+      "id": 115,
+      "title": "Ticking Clock"
+    },
+    {
+      "id": 117,
+      "title": "Maniacts"
+    },
+    {
+      "id": 118,
+      "title": "Of Human Hearts"
+    },
+    {
+      "id": 119,
+      "title": "One Foot in Heaven"
+    },
+    {
+      "id": 120,
+      "title": "Sunburn"
+    },
+    {
+      "id": 123,
+      "title": "Art of the Steal, The"
+    },
+    {
+      "id": 124,
+      "title": "Three Stars"
+    },
+    {
+      "id": 126,
+      "title": "Rusty Knife (Sabita naifu)"
+    },
+    {
+      "id": 129,
+      "title": "Pekka ja Pätkä puistotäteinä"
+    },
+    {
+      "id": 131,
+      "title": "Beautiful Country, The"
+    },
+    {
+      "id": 132,
+      "title": "Glory"
+    },
+    {
+      "id": 133,
+      "title": "Fifty Dead Men Walking"
+    },
+    {
+      "id": 134,
+      "title": "3 Needles"
+    },
+    {
+      "id": 135,
+      "title": "5x2"
+    },
+    {
+      "id": 136,
+      "title": "Shepherd"
+    },
+    {
+      "id": 137,
+      "title": "Tenant, The (Locataire, Le)"
+    },
+    {
+      "id": 138,
+      "title": "Laputa: Castle in the Sky (Tenkû no shiro Rapyuta)"
+    },
+    {
+      "id": 140,
+      "title": "Goemon"
+    },
+    {
+      "id": 142,
+      "title": "Hollywood Revue of 1929, The"
+    },
+    {
+      "id": 143,
+      "title": "Egyptian, The"
+    },
+    {
+      "id": 144,
+      "title": "Unprecedented: The 2000 Presidential Election"
+    },
+    {
+      "id": 146,
+      "title": "Sitting Bull"
+    },
+    {
+      "id": 148,
+      "title": "Bond Girls Are Forever"
+    }
+  ],
+  "recordsWithoutFilmingLocations": [
+    {
+      "id": 1,
+      "title": "Our Life (La nostra vita)"
+    },
+    {
+      "id": 2,
+      "title": "That Certain Woman"
+    },
+    {
+      "id": 3,
+      "title": "Gone Nutty"
+    },
+    {
+      "id": 5,
+      "title": "Truth or Die"
+    },
+    {
+      "id": 6,
+      "title": "Big Brown Eyes"
+    },
+    {
+      "id": 8,
+      "title": "Suez"
+    },
+    {
+      "id": 9,
+      "title": "We Are Young. We Are Strong."
+    },
+    {
+      "id": 11,
+      "title": "Riot Club, The"
+    },
+    {
+      "id": 12,
+      "title": "Year of the Hare, The (Jäniksen vuosi)"
+    },
+    {
+      "id": 13,
+      "title": "We Won't Grow Old Together (Nous ne vieillirons pas ensemble)"
+    },
+    {
+      "id": 15,
+      "title": "Slumber Party Massacre III"
+    },
+    {
+      "id": 16,
+      "title": "Grand Maneuver, The (Les grandes manoeuvres)"
+    },
+    {
+      "id": 19,
+      "title": "Stoker"
+    },
+    {
+      "id": 21,
+      "title": "Letter to Elia, A"
+    },
+    {
+      "id": 23,
+      "title": "Frozen Planet"
+    },
+    {
+      "id": 25,
+      "title": "I Want Candy"
+    },
+    {
+      "id": 27,
+      "title": "Missing Picture, The (L'image manquante)"
+    },
+    {
+      "id": 28,
+      "title": "Animated Motion: Part 5"
+    },
+    {
+      "id": 29,
+      "title": "Gatekeepers, The"
+    },
+    {
+      "id": 30,
+      "title": "Rendezvous"
+    },
+    {
+      "id": 31,
+      "title": "2 ou 3 choses que je sais d'elle (2 or 3 Things I Know About Her)"
+    },
+    {
+      "id": 32,
+      "title": "Charleston"
+    },
+    {
+      "id": 33,
+      "title": "Misery"
+    },
+    {
+      "id": 35,
+      "title": "Italian for Beginners (Italiensk for begyndere)"
+    },
+    {
+      "id": 39,
+      "title": "Girls Town"
+    },
+    {
+      "id": 41,
+      "title": "We Are Young. We Are Strong."
+    },
+    {
+      "id": 42,
+      "title": "Bread and Alley (Nan va Koutcheh)"
+    },
+    {
+      "id": 43,
+      "title": "Bustin' Down the Door"
+    },
+    {
+      "id": 46,
+      "title": "Anna: 6-18 (Anna: Ot shesti do vosemnadtsati)"
+    },
+    {
+      "id": 47,
+      "title": "Behind Enemy Lines: Colombia (Behind Enemy Lines 3: Ghost Watch)"
+    },
+    {
+      "id": 51,
+      "title": "Flicker (Flimmer)"
+    },
+    {
+      "id": 54,
+      "title": "TINY: A Story About Living Small"
+    },
+    {
+      "id": 55,
+      "title": "Bitter Sweet"
+    },
+    {
+      "id": 56,
+      "title": "Sasquatch: The Legend of Bigfoot"
+    },
+    {
+      "id": 57,
+      "title": "The Beales of Grey Gardens"
+    },
+    {
+      "id": 58,
+      "title": "Kivski Freski"
+    },
+    {
+      "id": 59,
+      "title": "Girls on the Road (a.k.a. Hot Summer Week)"
+    },
+    {
+      "id": 60,
+      "title": "Bohème, La"
+    },
+    {
+      "id": 61,
+      "title": "Lego: The Adventures of Clutch Powers"
+    },
+    {
+      "id": 63,
+      "title": "Groove Tube, The"
+    },
+    {
+      "id": 65,
+      "title": "Virus X"
+    },
+    {
+      "id": 66,
+      "title": "Minus Man, The"
+    },
+    {
+      "id": 67,
+      "title": "The Law of the Weakest"
+    },
+    {
+      "id": 68,
+      "title": "Jesse Stone: Thin Ice"
+    },
+    {
+      "id": 69,
+      "title": "Man You Had in Mind, The"
+    },
+    {
+      "id": 71,
+      "title": "Hot Fuzz"
+    },
+    {
+      "id": 73,
+      "title": "Wishmaster 3: Beyond the Gates of Hell"
+    },
+    {
+      "id": 74,
+      "title": "Jackpot 2"
+    },
+    {
+      "id": 75,
+      "title": "Burma Conspiracy, The (Largo Winch II)"
+    },
+    {
+      "id": 77,
+      "title": "Baghead"
+    },
+    {
+      "id": 78,
+      "title": "Bambi 2"
+    },
+    {
+      "id": 79,
+      "title": "Syndromes and a Century (Sang sattawat)"
+    },
+    {
+      "id": 80,
+      "title": "Lola Versus"
+    },
+    {
+      "id": 81,
+      "title": "Searching for Sugar Man"
+    },
+    {
+      "id": 83,
+      "title": "The Gruffalo's Child"
+    },
+    {
+      "id": 84,
+      "title": "Goemon"
+    },
+    {
+      "id": 85,
+      "title": "Slipping-Down Life, A"
+    },
+    {
+      "id": 86,
+      "title": "Falling Up"
+    },
+    {
+      "id": 88,
+      "title": "Greenberg"
+    },
+    {
+      "id": 89,
+      "title": "Tube Tales"
+    },
+    {
+      "id": 90,
+      "title": "Return of the Street Fighter (Satsujin ken 2)"
+    },
+    {
+      "id": 93,
+      "title": "It's My Mother's Birthday Today"
+    },
+    {
+      "id": 94,
+      "title": "Bitter Creek"
+    },
+    {
+      "id": 95,
+      "title": "Holly"
+    },
+    {
+      "id": 96,
+      "title": "Summer Holiday"
+    },
+    {
+      "id": 98,
+      "title": "Lost in Austen"
+    },
+    {
+      "id": 100,
+      "title": "36 fillette"
+    },
+    {
+      "id": 101,
+      "title": "Secondhand Lions"
+    },
+    {
+      "id": 102,
+      "title": "The Duke of Burgundy"
+    },
+    {
+      "id": 103,
+      "title": "Curdled"
+    },
+    {
+      "id": 104,
+      "title": "Mystery Science Theater 3000: The Movie"
+    },
+    {
+      "id": 105,
+      "title": "New Orleans Uncensored"
+    },
+    {
+      "id": 106,
+      "title": "Lisbon Story"
+    },
+    {
+      "id": 107,
+      "title": "Sugarbaby"
+    },
+    {
+      "id": 108,
+      "title": "Kummeli Stories"
+    },
+    {
+      "id": 110,
+      "title": "Fagbug"
+    },
+    {
+      "id": 111,
+      "title": "Elstree Calling"
+    },
+    {
+      "id": 113,
+      "title": "National Lampoon's Van Wilder: The Rise of Taj"
+    },
+    {
+      "id": 115,
+      "title": "Ticking Clock"
+    },
+    {
+      "id": 117,
+      "title": "Maniacts"
+    },
+    {
+      "id": 118,
+      "title": "Of Human Hearts"
+    },
+    {
+      "id": 119,
+      "title": "One Foot in Heaven"
+    },
+    {
+      "id": 120,
+      "title": "Sunburn"
+    },
+    {
+      "id": 123,
+      "title": "Art of the Steal, The"
+    },
+    {
+      "id": 124,
+      "title": "Three Stars"
+    },
+    {
+      "id": 126,
+      "title": "Rusty Knife (Sabita naifu)"
+    },
+    {
+      "id": 129,
+      "title": "Pekka ja Pätkä puistotäteinä"
+    },
+    {
+      "id": 131,
+      "title": "Beautiful Country, The"
+    },
+    {
+      "id": 132,
+      "title": "Glory"
+    },
+    {
+      "id": 133,
+      "title": "Fifty Dead Men Walking"
+    },
+    {
+      "id": 134,
+      "title": "3 Needles"
+    },
+    {
+      "id": 135,
+      "title": "5x2"
+    },
+    {
+      "id": 136,
+      "title": "Shepherd"
+    },
+    {
+      "id": 137,
+      "title": "Tenant, The (Locataire, Le)"
+    },
+    {
+      "id": 138,
+      "title": "Laputa: Castle in the Sky (Tenkû no shiro Rapyuta)"
+    },
+    {
+      "id": 140,
+      "title": "Goemon"
+    },
+    {
+      "id": 142,
+      "title": "Hollywood Revue of 1929, The"
+    },
+    {
+      "id": 143,
+      "title": "Egyptian, The"
+    },
+    {
+      "id": 144,
+      "title": "Unprecedented: The 2000 Presidential Election"
+    },
+    {
+      "id": 146,
+      "title": "Sitting Bull"
+    },
+    {
+      "id": 148,
+      "title": "Bond Girls Are Forever"
+    }
+  ],
+  "caveats": [
+    "The filming-location source is based on Wikidata and is incomplete; it does not prove that a location represents a specific scene.",
+    "The TMDB poster URLs are remote image URLs. The dataset itself is local JSON, but posters require an internet connection to load unless downloaded and stored locally.",
+    "Unmatched original director values are retained in originalDirectorUnverified for audit only and should not be displayed as verified credits."
+  ]
+}

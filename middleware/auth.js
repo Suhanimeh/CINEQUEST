@@ -1,3 +1,4 @@
+
 const jwt = require("jsonwebtoken");
 
 function protect(req, res, next) {
@@ -24,4 +25,6 @@ function protect(req, res, next) {
     }
 }
 
+// Protect browser pages using the JWT stored in the login cookie.
+// This will be added separately; browser localStorage isn't sent with page requests.
 module.exports = protect;

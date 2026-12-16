@@ -7,10 +7,12 @@
     <title>Research Dossiers | CineQuest</title>
     <link rel="stylesheet" href="/css/dossiers.css">
 </head>
+
 <body>
 
     <header class="topbar">
-        <a href="/" class="brand">CINEQUEST</a>
+        <a href="/" class="brand">CINEQUEST<span>.</span></a>
+
         <nav>
             <a href="/">Dashboard</a>
             <a href="/movies">Movie Library</a>
@@ -21,63 +23,135 @@
     <main class="container">
 
         <section class="page-heading">
-            <p class="eyebrow">FILM RESEARCH WORKSPACE</p>
-            <h1>Research Dossiers</h1>
-            <p>
-                Build structured research files, record observations,
-                and explore the ideas behind every film.
-            </p>
+            <div class="heading-content">
+                <p class="eyebrow">CINEQUEST / THE FILM JOURNAL</p>
+
+                <h1>Research <span>Dossiers</span></h1>
+
+                <p class="heading-description">
+                    Some films leave you with more questions than answers.
+                    Give those thoughts somewhere to live. Gather your questions,
+                    follow the details, and build a record of what you discover.
+                </p>
+            </div>
+
+            <div class="heading-decoration">
+                <span class="decoration-label">LOOK CLOSER. THINK DEEPER.</span>
+                <div class="decoration-line"></div>
+                <span class="decoration-number">CQ / 02</span>
+            </div>
+        </section>
+
+        <section class="workspace-intro">
+            <div>
+                <p class="eyebrow">A SPACE FOR YOUR IDEAS</p>
+                <h2>The Research Studio</h2>
+                <p>
+                    Keep your film notes, open questions, and discoveries
+                    together. Pick up where your curiosity takes you.
+                </p>
+            </div>
         </section>
 
         <section class="workspace">
 
             <div class="form-panel">
+
+                <div class="panel-topline">
+                    <span class="panel-index">01</span>
+                    <span class="eyebrow">YOUR NEXT INVESTIGATION</span>
+                </div>
+
                 <div class="section-heading">
-                    <p class="eyebrow">YOUR RESEARCH</p>
-                    <h2 id="formHeading">Create a New Dossier</h2>
+                    <h2 id="formHeading">Start a New Dossier</h2>
+                    <p>
+                        Choose a subject, connect it to a film, and start
+                        collecting the ideas you don't want to lose.
+                    </p>
                 </div>
 
                 <form id="dossierForm">
 
                     <input type="hidden" id="dossierId">
 
-                    <label for="title">Dossier Title</label>
-                    <input
-                        type="text"
-                        id="title"
-                        placeholder="e.g. Exploring the themes of Inception"
-                        required
-                    >
+                    <div class="form-section">
+                        <div class="form-section-heading">
+                            <span class="section-number">01</span>
+                            <h3>Set the Scene</h3>
+                        </div>
 
-                    <label for="description">Description</label>
-                    <textarea
-                        id="description"
-                        rows="4"
-                        placeholder="Describe the purpose of your research..."
-                    ></textarea>
+                        <div class="form-group">
+                            <label for="title">Dossier Title</label>
+                            <input
+                                type="text"
+                                id="title"
+                                placeholder="e.g. The dreams and realities of Inception"
+                                required
+                            >
+                        </div>
 
-                    <label for="movie">Related Movie</label>
-                    <select id="movie">
-                        <option value="">Select a movie</option>
-                    </select>
+                        <div class="form-group">
+                            <label for="description">What's this about?</label>
+                            <textarea
+                                id="description"
+                                rows="4"
+                                placeholder="What caught your attention? What are you hoping to explore?"
+                            ></textarea>
+                        </div>
 
-                    <label for="researchQuestions">Research Questions</label>
-                    <textarea
-                        id="researchQuestions"
-                        rows="4"
-                        placeholder="Enter one research question per line..."
-                    ></textarea>
+                        <div class="form-group">
+                            <label for="movie">The Film</label>
+                            <select id="movie">
+                                <option value="">Select a movie</option>
+                            </select>
+                        </div>
+                    </div>
 
-                    <label for="observations">Observations and Findings</label>
-                    <textarea
-                        id="observations"
-                        rows="4"
-                        placeholder="Enter one observation per line..."
-                    ></textarea>
+                    <div class="form-section">
+                        <div class="form-section-heading">
+                            <span class="section-number">02</span>
+                            <h3>Questions Worth Asking</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="researchQuestions">
+                                Questions and Areas of Investigation
+                            </label>
+                            <textarea
+                                id="researchQuestions"
+                                rows="5"
+                                placeholder="What does the film leave unanswered? Enter one question per line..."
+                            ></textarea>
+                            <span class="field-hint">
+                                Start with the questions that keep you thinking after the credits.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-heading">
+                            <span class="section-number">03</span>
+                            <h3>What You've Found</h3>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observations">
+                                Observations and Research Notes
+                            </label>
+                            <textarea
+                                id="observations"
+                                rows="5"
+                                placeholder="Notice a recurring detail, an interesting choice, or a new interpretation? Write it down..."
+                            ></textarea>
+                            <span class="field-hint">
+                                Save the details, connections, and ideas that give your research meaning.
+                            </span>
+                        </div>
+                    </div>
 
                     <div class="form-buttons">
                         <button type="submit" id="submitButton">
-                            Create Dossier
+                            Save Dossier
                         </button>
 
                         <button type="button" id="cancelButton" hidden>
@@ -91,26 +165,68 @@
             </div>
 
             <div class="dossier-panel">
-                <div class="section-heading">
-                    <p class="eyebrow">RESEARCH COLLECTION</p>
-                    <h2>Your Dossiers</h2>
+
+                <div class="panel-topline">
+                    <span class="panel-index">02</span>
+                    <span class="eyebrow">YOUR FILM NOTES</span>
                 </div>
 
-                <p id="loadingMessage">Loading research dossiers...</p>
-                <p id="emptyMessage" hidden>
-                    No research dossiers yet. Create your first dossier.
-                </p>
-                <p id="errorMessage" hidden></p>
+                <div class="section-heading">
+                    <h2>Your Research Collection</h2>
+                    <p>
+                        Every saved thought is another way into a film.
+                        Revisit your work whenever a new idea comes along.
+                    </p>
+                </div>
 
-                <div id="dossierList" class="dossier-list"></div>
+                <div class="collection-heading">
+                    <div>
+                        <span class="collection-label">THE ARCHIVE</span>
+                        <p class="collection-description">
+                            The questions, notes, and discoveries you've kept.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="collection-content">
+
+                    <p id="loadingMessage">
+                        Gathering your research...
+                    </p>
+
+                    <p id="emptyMessage" hidden>
+                        Nothing in the archive just yet. Start with a film
+                        that made you think, and create your first dossier.
+                    </p>
+
+                    <p id="errorMessage" hidden></p>
+
+                    <div id="dossierList" class="dossier-list"></div>
+
+                </div>
+
             </div>
 
+        </section>
+
+        <section class="research-note">
+            <span class="research-note-mark">CQ</span>
+
+            <div>
+                <p class="eyebrow">A NOTE ON LOOKING CLOSER</p>
+                <h3>The credits roll. The conversation doesn't have to.</h3>
+                <p>
+                    A passing detail can become a question. A question can
+                    become a discovery. Keep following the stories that stay with you.
+                </p>
+            </div>
         </section>
 
     </main>
 
     <footer>
-        © 2026 CineQuest — Film Research and Discovery Lab
+        <span>CINEQUEST</span>
+        <p>© 2026 CineQuest — Made for the curious film lover.</p>
     </footer>
 
     <script src="/js/dossiers.js"></script>
