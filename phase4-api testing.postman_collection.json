@@ -1,0 +1,383 @@
+{
+  "info": {
+    "_postman_id": "eb441d46-bcb0-445c-bcc1-bddf5a2abfde",
+    "name": "phase4-api testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60319047",
+    "_collection_link": "https://go.postman.co/collection/60319047-eb441d46-bcb0-445c-bcc1-bddf5a2abfde?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01_sucessful_api_request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/health",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02_movies_list_api",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/resources?limit=5",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "resources"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03_add movies api",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0lzr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 999999,\r\n  \"title\": \"Phase 4 Testing Movie\",\r\n  \"genre\": \"Drama\",\r\n  \"genres\": [\"Drama\", \"Mystery\"],\r\n  \"year\": 2026,\r\n  \"rating\": 8.5,\r\n  \"director\": \"Test Director\",\r\n  \"metadata\": {\r\n    \"description\": \"Movie created to demonstrate persistent CRUD functionality for CineQuest Phase 4.\",\r\n    \"testRecord\": true\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/resources",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "resources"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04_update_movie",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0lzr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 999999,\r\n  \"title\": \"Phase 4 Testing Movie - Updated\",\r\n  \"genre\": \"Drama\",\r\n  \"genres\": [\"Drama\", \"Mystery\"],\r\n  \"year\": 2026,\r\n  \"rating\": 9,\r\n  \"director\": \"Test Director\",\r\n  \"metadata\": {\r\n    \"description\": \"Updated movie for Phase 4 CRUD testing.\",\r\n    \"testRecord\": true\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/resources/999999",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "resources",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05_delete_movie",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0lzr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/resources/999999",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "resources",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06_confirming deletion",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/resources/999999",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "resources",
+            "999999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07_login_and_jwt_auth",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"testuser2@example.com\",\r\n  \"password\": \"TestPassword123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/auth/login",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08_unauthorised_test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/research-dossiers",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "research-dossiers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09_authenticated_Access",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_018m}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/research-dossiers",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "research-dossiers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "10_pagination_test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/resources?page=abc&limit=abc",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "resources"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "abc"
+            },
+            {
+              "key": "limit",
+              "value": "abc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "11_invalid_movieid",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/resources/invalid-id",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "resources",
+            "invalid-id"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "12_geospatial_Api_testing",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/film-locations",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "film-locations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "13_mongodb_aggregation",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://cinequest-f075.onrender.com/api/analytics/overview",
+          "protocol": "https",
+          "host": [
+            "cinequest-f075",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "api",
+            "analytics",
+            "overview"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0lzr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_018m",
+      "secret": true
+    }
+  ]
+}
